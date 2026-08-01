@@ -1,7 +1,7 @@
 payor/payee creates subcontract
-payee funds contract, sets terms (tokens/hr, lump sum, optional verify withdrawal)
-payor checks-in (sets start time for tokens/hr)
-payor withdraws (for withdraw time - check in time, or checkout time - check in time)
-payor optionally checks-out (not complete subcontract)
-payor completes/withdraws lump sum
-payee optionally verifies/releases funds
+payor funds contract, sets terms (tokens/hr, lump sum, optional verify withdrawal)
+payee checks-in (sets start time for tokens/hr)
+payee withdraws (for withdraw time - check in time, or checkout time - check in time)
+payee optionally checks-out (not complete subcontract)
+payee completes/withdraws lump sum
+payor optionally verifies/releases funds
