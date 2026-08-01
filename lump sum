@@ -1,0 +1,21 @@
+Payee flow
+  no verification
+    payee creates sub-contract, specifies amount
+    payor funds sub-contract
+    payee withdraws amount
+
+  payor verification
+    payee creates sub-contract, specifies amount
+    payor funds sub-contract
+    payee requests withdraw
+    payor verifies withdraw / funds transferred
+
+Payor flow
+  no verification
+    payor creates sub-contract, funds sub-contract
+    payee withdraws amount
+
+  payee verification
+    payor creates sub-contract, funds sub-contract
+    payee requests withdraw
+    payor verifies withdraw / funds transferred
