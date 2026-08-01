@@ -1,0 +1,15 @@
+Payee flow
+  no verification
+    payee creates sub-contract (specifies hourly rate, total hours)
+    payor funds
+    payee checks-in (records start time)
+    payee optionally requests withdrawal ([request time - start time] * rate)
+    payee optionally checks out (records stop time)
+
+  payor verification
+    payee creates sub-contract (specifies hourly rate, total hours)
+    payor funds
+    payee checks-in (records start time)
+    payee optionally requests withdrawal ([request time - start time] * rate)
+    payee optionally checks out (records stop time)
+    payor verifies (optionally: check-ins, withdrawals, check-outs)
