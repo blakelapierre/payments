@@ -1,5 +1,14 @@
 pragma solidity >=0.8.2 <0.9.0;
 
+contract LumpSumPayeeInitiatedFactory {
+    event SubContractCreated(address childAddress, uint256 amount);
+
+    function createSubContract(uint256 amount) public {
+        LumpSumPayeeInitiated c = new LumpSumPayeeInitiated(msg.sender, amount);
+        emit SubContractCreated(address(c), amount);
+    }
+}
+
 /**
  * @title LumpSumPayeeInitiated
  * @dev A lump sum payment contract initiated by the payee
@@ -23,7 +32,7 @@ contract LumpSumPayeeInitiated {
         return (amount * bpsShare) / BPS_DENOMINATOR;
     }
 
-    function disburse(address to, uint256 developerShare) public {
+    function disburse(address to, uint256 developerShare) private {
         uint256 remaining = address(this).balance - developerShare;
 
         (bool developerSuccess, ) = DEVELOPER_ADDRESS.call{value: developerShare}("");
@@ -41,13 +50,13 @@ contract LumpSumPayeeInitiated {
         _;
     }
 
-    constructor(uint256 amount) {
+    constructor(address creator, uint256 amount) {
         lumpSumAmount = amount;
-        payee = msg.sender;
+        payee = creator;
     }
 
     function fund() payable public {
-        require(payor == address(0), "Already funded");
+        require(payor == address(0), "Payor already defined");
         require(address(this).balance == 0, "Already funded");
         require(lumpSumAmount == msg.value, "Incorrect amount");
         payor = msg.sender;
